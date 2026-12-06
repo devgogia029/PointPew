@@ -1,0 +1,49 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class PlayerHealth : MonoBehaviour
+{
+
+    public float maxHealth = 100f; //full health
+    public float damagePerHit = 10f; //how much one enemy touch takes off
+    public float hitCooldown = 1f; //seconds of safety after a hit
+    public GameObject gameOverText; //hidden text shown on death. Drag it in from inspector
+    float health; //current health
+    float nextHitTime; //when you can be hit again
+    bool isDead; //true once player is dead, so nothing runs twice
+    void Start()
+    {
+        health = maxHealth; //starts at full health
+    }
+
+
+    void Update()
+    {
+        if (isDead && Input.GetKeyDown(KeyCode.R)) //dead And R pressed this frame
+        {
+            Time.timeScale = 1f; //unfreezes time first, or the reloaded scene starts frozen
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name); //reloads Arena from scratch, enemies gone and full health
+        }
+    }
+    private void OnCollisionStay(Collision collision) //Unity calls this every physics step while something is touch player collider
+    {
+        if (isDead)
+            return; //dead players cannot be hurt again
+        if (Time.time < nextHitTime)
+            return; //still in the cooldown, safety window
+        if (collision.gameObject.GetComponent<EnemyHealth>() == null)
+            return; //only things with EnemyHealth will hurt the player
+        health -= damagePerHit; //takes damage
+        nextHitTime = Time.time + hitCooldown; //start safety window
+        Debug.Log("Player Health: " + health); //shows health in the console until HUD is built
+        if (health <= 0)
+            Die(); //out of health, game over
+    }
+
+    void Die()
+    {
+        isDead = true; //remembers player is dead
+        gameOverText.SetActive(true); //shows GAME OVER text
+        Time.timeScale = 0f; //freezes the game, enemies, knife, physics. Update still runs, R still works
+    }
+}
