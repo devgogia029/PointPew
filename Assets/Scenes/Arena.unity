@@ -545,7 +545,11 @@ MonoBehaviour:
   player: {fileID: 2114178258}
   spawnDistance: 15
   arenaHalfSize: 24
-  spawnInterwal: 2
+  spawnInterval: 2
+  minSpawnInterval: 0.5
+  startEnemySpeed: 3
+  maxEnemySpeed: 6
+  rampDuration: 120
 --- !u!4 &659008171
 Transform:
   m_ObjectHideFlags: 0
