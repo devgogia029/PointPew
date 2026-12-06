@@ -46,4 +46,9 @@ public class PlayerHealth : MonoBehaviour
         gameOverText.SetActive(true); //shows GAME OVER text
         Time.timeScale = 0f; //freezes the game, enemies, knife, physics. Update still runs, R still works
     }
+
+    public float GetHealthPercent() //public so HUD can ask for it
+    {
+        return Mathf.Max(health, 0f) / maxHealth; //100 of 100 gives 1, 50 gives 0.5. Max stops it going -ve if a hit overshoots 0
+    }
 }
