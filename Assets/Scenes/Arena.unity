@@ -1687,11 +1687,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff5ddd889081a284fb70a14f17ad0c91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
-  knifePrefab: {fileID: 7671476747146322921, guid: 15424f001fc33c5428141589dc100265, type: 3}
+  weapon: {fileID: 11400000, guid: 60341467d498afb4c89e1b86b211aff3, type: 2}
   aimPivot: {fileID: 902746614}
-  range: 10
-  coneAngle: 40
-  fireInterval: 0.5
 --- !u!114 &2114178263
 MonoBehaviour:
   m_ObjectHideFlags: 0
