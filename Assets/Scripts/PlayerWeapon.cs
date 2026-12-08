@@ -46,10 +46,20 @@ public class PlayerWeapon : MonoBehaviour
         Vector3 throwDirection = nearest.position - transform.position; //aim the knife at enemy or crate, not laser line | was nearest.transform.position
         throwDirection.y = 0f; //keep it flat, so knife flies level
         Quaternion throwRotation = Quaternion.LookRotation(throwDirection); //turns that direction into a rotation the knife can use
-        GameObject projectile = Instantiate(weapon.projectilePrefab, transform.position, throwRotation);
-        KnifeProjectile knife = projectile.GetComponent<KnifeProjectile>(); //grabs the projectiles script
-        knife.damage = weapon.damage; //hands over this weapons damage
-        knife.speed = weapon.projectileSpeed; //speed of weapon
+        for (int p = 0; p < weapon.pellets; p++) //once per pellet, Knife, axe, pistol, ak fire 1, shotgun fires 5
+        {
+            float offset = 0f; //this pellets angle away from the target line
+            if (weapon.pellets > 1)
+                offset = Mathf.Lerp(-weapon.spreadAngle / 2f, weapon.spreadAngle / 2f, p / (weapon.pellets - 1f)); //spreads pellets evenly accross the fan. With 5 pellets at 30 degrees, thats -15, -7.5, 0, 7.5, 15
+            Quaternion pelletRotation = throwRotation * Quaternion.Euler(0f, offset, 0f); //turns the throw direction by that offset. Multiplying rotations adds them together
+            GameObject projectile = Instantiate(weapon.projectilePrefab, transform.position, pelletRotation); //creates the pellet
+            KnifeProjectile knife = projectile.GetComponent<KnifeProjectile>(); //garbs the script
+            knife.damage = weapon.damage; //damage
+            knife.speed = weapon.projectileSpeed; //speed
+            knife.pierceLeft = weapon.pierceCount; //pierce
+            knife.falloff = weapon.pierceFallOff; //falloff
+            knife.spinSpeed = weapon.spinSpeed; //spin
+        }
         nextFireTime = Time.time + weapon.fireInterval; //starts cooldown
     }
 

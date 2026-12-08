@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b0cba1f6d088a741a9acbaf0afd275f, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Pistol
+  projectilePrefab: {fileID: 7671476747146322921, guid: 58d3a55ec9ba1524491347366e3f579d, type: 3}
+  damage: 30
+  projectileSpeed: 30
+  range: 12
+  coneAngle: 40
+  fireInterval: 0.5
+  pierceCount: 1
+  pierceFallOff: 0.5
+  pellets: 1
+  spreadAngle: 0
+  spinSpeed: 0

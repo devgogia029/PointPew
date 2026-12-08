@@ -761,7 +761,7 @@ MonoBehaviour:
   minSpawnInterval: 0.5
   startEnemySpeed: 3
   maxEnemySpeed: 6
-  rampDuration: 120
+  rampDuration: 180
 --- !u!4 &659008171
 Transform:
   m_ObjectHideFlags: 0
@@ -829,7 +829,7 @@ MonoBehaviour:
   maxDistance: 22
   arenaHalfSize: 24
   crateInterval: 8
-  cratesPerUpgrade: 5
+  cratesPerUpgrade: 2
 --- !u!1 &821264544
 GameObject:
   m_ObjectHideFlags: 0
@@ -2113,6 +2113,9 @@ MonoBehaviour:
   upgrades:
   - {fileID: 11400000, guid: 60341467d498afb4c89e1b86b211aff3, type: 2}
   - {fileID: 11400000, guid: ef9944e4b744dc74696820afc0830725, type: 2}
+  - {fileID: 11400000, guid: 2f01ca9df041afe46bcac54bc434bd84, type: 2}
+  - {fileID: 11400000, guid: b67da659147818e4982f262ad239d922, type: 2}
+  - {fileID: 11400000, guid: c8e7d14ab0226984b9355d4eafcd2711, type: 2}
   aimPivot: {fileID: 902746614}
   crateSpawner: {fileID: 777116206}
 --- !u!114 &2114178263
