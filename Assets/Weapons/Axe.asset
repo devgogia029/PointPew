@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b0cba1f6d088a741a9acbaf0afd275f, type: 3}
-  m_Name: RapidKnife
+  m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Knife
-  projectilePrefab: {fileID: 7671476747146322921, guid: 15424f001fc33c5428141589dc100265, type: 3}
-  damage: 5
+  weaponName: Axe
+  projectilePrefab: {fileID: 7671476747146322921, guid: 14732e95e71f0e2418199cc2d7c5f9f0, type: 3}
+  damage: 20
   projectileSpeed: 15
   range: 10
-  coneAngle: 90
-  fireInterval: 0.15
+  coneAngle: 40
+  fireInterval: 0.5

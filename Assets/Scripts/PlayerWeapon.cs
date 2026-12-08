@@ -4,16 +4,22 @@ public class PlayerWeapon : MonoBehaviour
 {
 
     public WeaponData weapon; //weapon asset in use. Every number bow comes from here
-    
+    public WeaponData[] upgrades; //the ladder in order. Knife, Axe, later Pistol, Shotgun, AK
+    int level; //which rung you are on. 0 is first
     public Transform aimPivot; //pivot that turns toward the mouse
     float nextFireTime; //clock time when the next throw is allowed
+    public CrateSpawner crateSpawner; //so the weapon can see current crate
+    void Start()
+    {
+        weapon = upgrades[0]; //every run starts on knife
+    }
 
     void Update()
     {
         if (Time.time < nextFireTime)
             return; //still on cooldown, so stop here and skip this frame
         EnemyHealth[] enemies = FindObjectsByType<EnemyHealth>(); //gets every enemy in the scene
-        EnemyHealth nearest = null; //will hold the best target, null means none found yet
+        Transform nearest = null; //was EnemyHealth instead of transform
         float nearestDistance = weapon.range; //start at max range, so anything further is ignored automatically
         for (int i = 0; i < enemies.Length; i++) //go through every enemy by index
         {
@@ -23,13 +29,21 @@ public class PlayerWeapon : MonoBehaviour
             float angle = Vector3.Angle(aimPivot.forward, toEnemy); //angle between where the gun points and where the enemy is
             if (distance <= nearestDistance && angle <= weapon.coneAngle / 2f) //inside range, closer than the best so far, and inside the cone
             {
-                nearest = enemies[i]; //new best target
+                nearest = enemies[i].transform; //new best target | was nearest = enemies[i]
                 nearestDistance = distance; //so the next enemy must beat this one
             }
         }
+        GameObject crate = crateSpawner.GetCurrentCrate(); //the crate on map, if any
+        if (crate !=null)
+        {
+            Vector3 toCrate = crate.transform.position - transform.position; //arrow from you to crate
+            toCrate.y = 0f; //flatten it, same as for enemies
+            if (toCrate.magnitude <= nearestDistance && Vector3.Angle(aimPivot.forward, toCrate) <= weapon.coneAngle / 2f) //in the cone and closer than the nearest enemy. nearestDistance is already the closest enemy's distance, so any closer zombie wins
+                nearest = crate.transform; //the crate becomes the target
+        }
         if (nearest == null)
             return; //nothing in the cone, so no throw
-        Vector3 throwDirection = nearest.transform.position - transform.position; //aim the knife at enemy, not laser line
+        Vector3 throwDirection = nearest.position - transform.position; //aim the knife at enemy or crate, not laser line | was nearest.transform.position
         throwDirection.y = 0f; //keep it flat, so knife flies level
         Quaternion throwRotation = Quaternion.LookRotation(throwDirection); //turns that direction into a rotation the knife can use
         GameObject projectile = Instantiate(weapon.projectilePrefab, transform.position, throwRotation);
@@ -37,5 +51,14 @@ public class PlayerWeapon : MonoBehaviour
         knife.damage = weapon.damage; //hands over this weapons damage
         knife.speed = weapon.projectileSpeed; //speed of weapon
         nextFireTime = Time.time + weapon.fireInterval; //starts cooldown
+    }
+
+    public void Upgrade()
+    {
+        if (level >= upgrades.Length - 1)
+            return; //already on last weapon
+        level++; //up one rung
+        weapon = upgrades[level]; //swap to weapons asset
+        Debug.Log("Upgraded to " + weapon.weaponName); //confirms it in console
     }
 }

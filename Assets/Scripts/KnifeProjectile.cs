@@ -19,6 +19,14 @@ public class KnifeProjectile : MonoBehaviour
 
     void OnTriggerEnter(Collider other) //Unity calls this when knife's trigger touches another collider
     {
+
+        Crate crate = other.GetComponent<Crate>(); //did we hit a crate?
+        if (crate != null) //yes
+        {
+            crate.TakeHit(); //count the hit
+            Destroy(gameObject); //knife used up
+            return; //done, skip the enemy check below
+        }    
         EnemyHealth enemy = other.GetComponent<EnemyHealth>(); //checks if the thing hits an enemy, and gets its health script if it does
         if (enemy != null) //null means it hits something else, like floor or player, so ignore
         {
