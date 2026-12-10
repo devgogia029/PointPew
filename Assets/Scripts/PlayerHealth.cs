@@ -5,7 +5,6 @@ public class PlayerHealth : MonoBehaviour
 {
 
     public float maxHealth = 100f; //full health
-    public float damagePerHit = 10f; //how much one enemy touch takes off
     public float hitCooldown = 1f; //seconds of safety after a hit
     public GameObject gameOverText; //hidden text shown on death. Drag it in from inspector
     float health; //current health
@@ -31,9 +30,10 @@ public class PlayerHealth : MonoBehaviour
             return; //dead players cannot be hurt again
         if (Time.time < nextHitTime)
             return; //still in the cooldown, safety window
-        if (collision.gameObject.GetComponent<EnemyHealth>() == null)
-            return; //only things with EnemyHealth will hurt the player
-        health -= damagePerHit; //takes damage
+        EnemyHealth enemy = collision.gameObject.GetComponent<EnemyHealth>(); //what touched us?
+        if (enemy == null)
+            return; //not an enemy, so ignore
+        health -= enemy.data.contactDamage; //each type hurts differently. Beast hits 3 times harder than walker
         nextHitTime = Time.time + hitCooldown; //start safety window
         Debug.Log("Player Health: " + health); //shows health in the console until HUD is built
         if (health <= 0)

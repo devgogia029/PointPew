@@ -169,4 +169,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f07e16cf8c6a0b439e36eac73aa9551, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 30
+  data: {fileID: 11400000, guid: d576f52a4347afe4dba8fe65304fc298, type: 2}

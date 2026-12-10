@@ -3,11 +3,11 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
 
-    public float maxHealth = 100f; //maximum health of the enemy
+    public EnemyData data; //enemy's stats asset. One slot, and the other scripts read it from here
     float health; //current health of the enemy
     void Start()
     {
-        health = maxHealth; //starting health is full health
+        health = data.maxHealth; //starting health is full health
     }
 
     public void TakeDamage(float amount) //public so the knife can call it from another script

@@ -753,14 +753,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 111d086d6f529d7439b38ca915ab03df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 8872721104188426485, guid: 04de974ace807ec42876556f74175e86, type: 3}
+  enemyPrefabs:
+  - {fileID: 8872721104188426485, guid: 04de974ace807ec42876556f74175e86, type: 3}
+  - {fileID: 8872721104188426485, guid: 5ea8a7b76073f214ca0c560a628e937c, type: 3}
+  - {fileID: 8872721104188426485, guid: b456ba279378664488218a0a0ce0df7c, type: 3}
+  - {fileID: 8872721104188426485, guid: 4d74d2aa1570ca047b582a28a7c778d5, type: 3}
+  unlockedTypes: 1
   player: {fileID: 2114178258}
   spawnDistance: 15
   arenaHalfSize: 24
   spawnInterval: 2
   minSpawnInterval: 0.5
-  startEnemySpeed: 3
-  maxEnemySpeed: 6
   rampDuration: 180
 --- !u!4 &659008171
 Transform:
@@ -2131,7 +2134,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
-  damagePerHit: 10
   hitCooldown: 1
   gameOverText: {fileID: 1336679214}
 --- !u!1660057539 &9223372036854775807

@@ -10,6 +10,7 @@ public class EnemyChase : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>(); //fills cached reference to the rigidbody
         player = GameObject.FindWithTag("Player").transform; //finds the player object by its tag
+        moveSpeed = GetComponent<EnemyHealth>().data.moveSpeed; //takes the type's speed from the same asset. why getcomponent: the data slot lives on enemyhelth, so we dont need a second slot that could get out of sync
     }
 
 
