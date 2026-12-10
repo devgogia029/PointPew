@@ -12,20 +12,34 @@ public class EnemySpawner : MonoBehaviour
     float nextSpawnTime; //when the next spawn is allowed
     public float minSpawnInterval = 0.5f; //the fastest it ever spawns. Existing interval is 2 seconds
     public float rampDuration = 120f; //seconds until the game reaches full difficulty
+    public bool paused; //directer switches the trickle off during countdowns, waves and breathers
+    public float endlessMinInterval = 0.25f; //the fastest the tricle ever gets, long after the ramp
+    public float endlessDuration = 600f; //seconds to go from minSpawnInterval to endlessInterval
+
 
     void Update()
     {
-        float t = Mathf.Clamp01(Time.timeSinceLevelLoad / rampDuration); //how far into the ramp players are, from 0 at the start to 1 at full difficulty
+        if (paused)
+            return; //the director has the trickle switched off
         if (Time.time < nextSpawnTime)
-            return; //not time yet, skip this frame
-        GameObject prefab = enemyPrefabs[Random.Range(0, unlockedTypes)]; //picks a random unlocked type. With whole numbers, Random.Range leaves out the top value, so (0, 2) gives 0 or 1
+            return; //not time yet
+        SpawnEnemy(unlockedTypes); //one trickle enemy, from the unlocked types
+        float t = Mathf.Clamp01(Time.timeSinceLevelLoad / rampDuration); //0 to 1 over 180s ramp, same as before
+        float t2 = Mathf.Clamp01((Time.timeSinceLevelLoad - rampDuration) / endlessDuration); //0 to 1 over 600 secs after ramp ends
+        float interval = t < 1f ? Mathf.Lerp(spawnInterval, minSpawnInterval, t) : Mathf.Lerp(minSpawnInterval, endlessMinInterval, t2); //during the ramp, 2s down to 0.5s. After it 0.5s down to 0.25s, but over 600s
+        nextSpawnTime = Time.time + interval; //wait for next one
+    }
+
+
+    public GameObject SpawnEnemy(int typesAllowed) //public, so director can spawn enemy waves. It returns the enemy, so director can track it
+    {
         float angle = Random.Range(0f, 360f); //random direction around the player, in degrees
         Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * spawnDistance; //turns the angle into a flat direction. then stretches  it to the spawn distance
         Vector3 spawnPosition = player.position + offset; //that point on the ring around you
         spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //keeps it on the floor on X
         spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); // same with Z
+        GameObject prefab = enemyPrefabs[Random.Range(0, typesAllowed)]; //random type from the first typesAllowed in the list
         spawnPosition.y = prefab.transform.position.y; //capsule height, so its feet touch the floor
-        Instantiate(prefab, spawnPosition, Quaternion.identity); //you dont need the gameobject anymore
-        nextSpawnTime = Time.time + Mathf.Lerp(spawnInterval, minSpawnInterval, t); //wait shrinks from 2 secs to 0.5 secs as t grows
+        return Instantiate(prefab, spawnPosition, Quaternion.identity); //you dont need the gameobject anymore
     }
 }

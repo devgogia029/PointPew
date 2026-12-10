@@ -71,4 +71,9 @@ public class PlayerWeapon : MonoBehaviour
         weapon = upgrades[level]; //swap to weapons asset
         Debug.Log("Upgraded to " + weapon.weaponName); //confirms it in console
     }
+
+    public int GetLevel()
+    {
+        return level; //the director asks which rung youre on. Knife 0, axe 1, pistol 2, shotgun 3, ak 4
+    }
 }

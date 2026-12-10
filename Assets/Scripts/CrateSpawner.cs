@@ -63,4 +63,10 @@ public class CrateSpawner : MonoBehaviour
     {
         return currentCrate; //for arrow and the weapon
     }
+
+    public void ForceUpgradeNext()
+    {
+        if (cratesOpened < cratesPerUpgrade)
+            cratesOpened = cratesPerUpgrade; //jump counter to full, so next crate spawnes gold. HUD shows 5 / 5
+    }
 }
