@@ -24,6 +24,8 @@ public class CrateSpawner : MonoBehaviour
 
     void Update()
     {
+        if (playerWeapon.IsMaxLevel())
+            return; //maxed out, so never spawn another crate
         if (currentCrate != null)
             return; //one is already out
         if (Time.time < nextCrateTime)
@@ -50,7 +52,8 @@ public class CrateSpawner : MonoBehaviour
             playerWeapon.Upgrade(); //next weapon
             cratesOpened = 0; //counter starts over
         }
-        else cratesOpened++; //an empty crate, so count it
+        else if (cratesOpened < cratesPerUpgrade) //an empty crate, so count it
+        cratesOpened++;
         nextCrateTime = Time.time + crateInterval; //starts the wait for next crate
     }
 

@@ -51,4 +51,17 @@ public class PlayerHealth : MonoBehaviour
     {
         return Mathf.Max(health, 0f) / maxHealth; //100 of 100 gives 1, 50 gives 0.5. Max stops it going -ve if a hit overshoots 0
     }
+
+    public void Heal(float amount)
+    {
+        if (isDead)
+            return; //no healing after game ends
+        health = Mathf.Min(health + amount, maxHealth); //add, but never above 100
+        Debug.Log("Healed. Player Health: " + health); //confirms it in console
+    }
+
+    public bool IsHurt() //potion spawner
+    {
+        return !isDead && health < maxHealth; //alive and missing some health
+    }
 }

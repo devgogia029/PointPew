@@ -76,4 +76,9 @@ public class PlayerWeapon : MonoBehaviour
     {
         return level; //the director asks which rung youre on. Knife 0, axe 1, pistol 2, shotgun 3, ak 4
     }
+
+    public bool IsMaxLevel()
+    {
+        return level >= upgrades.Length - 1; //the last indes means AK
+    }
 }

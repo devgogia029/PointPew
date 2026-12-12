@@ -10,6 +10,7 @@ public class HUD : MonoBehaviour
     public static int kills; //static means it belongs to the HUD class itself, not one object. Any script can reach it as HUD.kills without need a slot
     public CrateSpawner crateSpawner; //where we read the count from
     public TMP_Text crateText; //counter text
+    public PlayerWeapon playerWeapon; //drag the player in here
 
     void Start()
     {
@@ -23,6 +24,9 @@ public class HUD : MonoBehaviour
         int seconds = Mathf.FloorToInt(Time.timeSinceLevelLoad); //whole seconds since the round started. It stops on game over because timeScale is 0, and resets on R
         timerText.text = (seconds / 60) + ":" + (seconds % 60).ToString("00"); //minutes, colon, then leftover seconds. "00" pads it, so 65 seconds shows 1:05
         killText.text = "Kills: " + kills; //shows the current count
-        crateText.text = "Next Weapon Upgrade: " + crateSpawner.GetCratesOpened() + "/" + crateSpawner.cratesPerUpgrade; //1/10, 2/10, 3/10
+        if (playerWeapon.IsMaxLevel())
+            crateText.text = "MAX WEAPON"; // show this instead of counter
+        else //still upgrading
+            crateText.text = "Next Weapon Upgrade: " + crateSpawner.GetCratesOpened() + "/" + crateSpawner.cratesPerUpgrade; //your original line
     }
 }

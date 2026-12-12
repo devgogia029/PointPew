@@ -15,6 +15,7 @@ public class EnemySpawner : MonoBehaviour
     public bool paused; //directer switches the trickle off during countdowns, waves and breathers
     public float endlessMinInterval = 0.25f; //the fastest the tricle ever gets, long after the ramp
     public float endlessDuration = 600f; //seconds to go from minSpawnInterval to endlessInterval
+    public float[] spawnWeights = { 10f, 6f, 4f, 1f }; //walker, armoured, dog, beast: higher means more common
 
 
     void Update()
@@ -38,8 +39,24 @@ public class EnemySpawner : MonoBehaviour
         Vector3 spawnPosition = player.position + offset; //that point on the ring around you
         spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //keeps it on the floor on X
         spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); // same with Z
-        GameObject prefab = enemyPrefabs[Random.Range(0, typesAllowed)]; //random type from the first typesAllowed in the list
+        GameObject prefab = enemyPrefabs[PickType(typesAllowed)]; //random type from the first typesAllowed in the list
         spawnPosition.y = prefab.transform.position.y; //capsule height, so its feet touch the floor
         return Instantiate(prefab, spawnPosition, Quaternion.identity); //you dont need the gameobject anymore
+    }
+
+    int PickType(int typesAllowed) //picks an enemy index using the weights
+    {
+        int count = Mathf.Min(typesAllowed, spawnWeights.Length); //never read past the end of the array
+        float total = 0f; //sum of the weights were allowed to use
+        for (int i = 0; i < count; i++)
+            total += spawnWeights[i]; //add up the unlocked weights
+        float roll = Random.Range(0f, total); //random point along the total
+        for (int i = 0; i < count; i++)
+        {
+            if (roll < spawnWeights[i])
+                return i; //the roll landed inside the type's slice
+            roll -= spawnWeights[i]; //otherwise move past this slice
+        }
+        return count - 1; //safely fallback (rounding)
     }
 }
