@@ -15,6 +15,8 @@ public class PlayerAim : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
         Ray ray = cam.ScreenPointToRay(Input.mousePosition); //a line shot from the camera through the mouse position on screen
         float distance; //will store how far along that line hits the floor
         if (groundPlane.Raycast(ray, out distance)) //true if the line hits the floor, and fills in distance

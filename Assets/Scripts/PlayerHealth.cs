@@ -6,7 +6,6 @@ public class PlayerHealth : MonoBehaviour
 
     public float maxHealth = 100f; //full health
     public float hitCooldown = 1f; //seconds of safety after a hit
-    public GameObject gameOverText; //hidden text shown on death. Drag it in from inspector
     float health; //current health
     float nextHitTime; //when you can be hit again
     bool isDead; //true once player is dead, so nothing runs twice
@@ -19,10 +18,7 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         if (isDead && Input.GetKeyDown(KeyCode.R)) //dead And R pressed this frame
-        {
-            Time.timeScale = 1f; //unfreezes time first, or the reloaded scene starts frozen
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name); //reloads Arena from scratch, enemies gone and full health
-        }
+            MenuManager.instance.Restart(); //reset timeScale, skips thee start screen and reloads
     }
     private void OnCollisionStay(Collision collision) //Unity calls this every physics step while something is touch player collider
     {
@@ -44,7 +40,7 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         isDead = true; //remembers player is dead
-        gameOverText.SetActive(true); //shows GAME OVER text
+        MenuManager.instance.ShowGameOver(); //shows you died, time, kills and best
         Time.timeScale = 0f; //freezes the game, enemies, knife, physics. Update still runs, R still works
     }
 
