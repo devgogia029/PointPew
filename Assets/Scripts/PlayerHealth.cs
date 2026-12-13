@@ -35,6 +35,7 @@ public class PlayerHealth : MonoBehaviour
             return; //not an enemy, so ignore
         health -= enemy.data.contactDamage; //each type hurts differently. Beast hits 3 times harder than walker
         nextHitTime = Time.time + hitCooldown; //start safety window
+        Effects.instance.Shake(0.3f, 0.2f); //jolt screen
         Debug.Log("Player Health: " + health); //shows health in the console until HUD is built
         if (health <= 0)
             Die(); //out of health, game over

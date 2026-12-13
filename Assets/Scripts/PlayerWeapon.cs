@@ -69,6 +69,8 @@ public class PlayerWeapon : MonoBehaviour
             return; //already on last weapon
         level++; //up one rung
         weapon = upgrades[level]; //swap to weapons asset
+        Effects.instance.WeaponPopup(weapon.weaponName.ToUpper() + "!"); //eg AXE!, PISTOL!
+        Effects.instance.Shake(0.2f, 0.15f); //small punch
         Debug.Log("Upgraded to " + weapon.weaponName); //confirms it in console
     }
 
