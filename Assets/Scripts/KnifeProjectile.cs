@@ -27,6 +27,11 @@ public class KnifeProjectile : MonoBehaviour
 
     void OnTriggerEnter(Collider other) //Unity calls this when knife's trigger touches another collider
     {
+        if (other.CompareTag("Wall"))
+        {
+            Destroy(gameObject);
+            return;
+        }
 
         Crate crate = other.GetComponent<Crate>(); //did we hit a crate?
         if (crate != null) //yes

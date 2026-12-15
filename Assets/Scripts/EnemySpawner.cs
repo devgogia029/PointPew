@@ -34,11 +34,17 @@ public class EnemySpawner : MonoBehaviour
 
     public GameObject SpawnEnemy(int typesAllowed) //public, so director can spawn enemy waves. It returns the enemy, so director can track it
     {
-        float angle = Random.Range(0f, 360f); //random direction around the player, in degrees
-        Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * spawnDistance; //turns the angle into a flat direction. then stretches  it to the spawn distance
-        Vector3 spawnPosition = player.position + offset; //that point on the ring around you
-        spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //keeps it on the floor on X
-        spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); // same with Z
+        Vector3 spawnPosition = player.position; //overwritten by loop
+        for (int attempt = 0; attempt < 10; attempt++) //try upto 10 random spots
+        {
+            float angle = Random.Range(0f, 360f); //random direction around player
+            Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * spawnDistance;
+            spawnPosition = player.position + offset; //point on the ring
+            spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //inside x walls
+            spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); //inside z walls
+            if (!SpawnCheck.IsBlocked(spawnPosition, 1.5f)) //nothing solid within 1.5 units?
+                break; //good spot, stop trying
+        }
         GameObject prefab = enemyPrefabs[PickType(typesAllowed)]; //random type from the first typesAllowed in the list
         spawnPosition.y = prefab.transform.position.y; //capsule height, so its feet touch the floor
         return Instantiate(prefab, spawnPosition, Quaternion.identity); //you dont need the gameobject anymore

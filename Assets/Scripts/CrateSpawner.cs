@@ -30,12 +30,18 @@ public class CrateSpawner : MonoBehaviour
             return; //one is already out
         if (Time.time < nextCrateTime)
             return; //not time yet
-        float angle = Random.Range(0f, 360f); //random direction around you
-        float distance = Random.Range(minDistance, maxDistance); //random distance, near or far
-        Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * distance; //same trick like enemies
-        Vector3 spawnPosition = player.position + offset; //the point around you
-        spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //stays on floor on x axis
-        spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); //same with z axis
+        Vector3 spawnPosition = player.position;
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            float angle = Random.Range(0f, 360f); //random direction around you
+            float distance = Random.Range(minDistance, maxDistance); //random distance, near or far
+            Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * distance; //same trick like enemies
+            spawnPosition = player.position + offset; //the point around you
+            spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //stays on floor on x axis
+            spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); //same with z axis
+            if (!SpawnCheck.IsBlocked(spawnPosition, 1.5f)) //clear spot?
+                break; //use it
+        }
         spawnPosition.y = 0.75f; //half of crates size
         bool upgrade = cratesOpened >= cratesPerUpgrade; //after 10 empties, the next one is gold
         GameObject prefab = upgrade ? upgradeCratePrefab : cratePrefab; //? : picks gold if upgrade is true, brown otherwise

@@ -27,7 +27,7 @@ public class PlayerWeapon : MonoBehaviour
             toEnemy.y = 0f; //flatten it, so height doesnt affect dist or angle
             float distance = toEnemy.magnitude; //length of the arrow, which is how far away it is
             float angle = Vector3.Angle(aimPivot.forward, toEnemy); //angle between where the gun points and where the enemy is
-            if (distance <= nearestDistance && angle <= weapon.coneAngle / 2f) //inside range, closer than the best so far, and inside the cone
+            if (distance <= nearestDistance && angle <= weapon.coneAngle / 2f && !SpawnCheck.WallBetween(transform.position, enemies[i].transform.position)) //inside range, closer than the best so far, and inside the cone AND nothing solid in between
             {
                 nearest = enemies[i].transform; //new best target | was nearest = enemies[i]
                 nearestDistance = distance; //so the next enemy must beat this one
@@ -38,7 +38,7 @@ public class PlayerWeapon : MonoBehaviour
         {
             Vector3 toCrate = crate.transform.position - transform.position; //arrow from you to crate
             toCrate.y = 0f; //flatten it, same as for enemies
-            if (toCrate.magnitude <= nearestDistance && Vector3.Angle(aimPivot.forward, toCrate) <= weapon.coneAngle / 2f) //in the cone and closer than the nearest enemy. nearestDistance is already the closest enemy's distance, so any closer zombie wins
+            if (toCrate.magnitude <= nearestDistance && Vector3.Angle(aimPivot.forward, toCrate) <= weapon.coneAngle / 2f && !SpawnCheck.WallBetween(transform.position, crate.transform.position)) //in the cone and closer than the nearest enemy. nearestDistance is already the closest enemy's distance, so any closer zombie wins
                 nearest = crate.transform; //the crate becomes the target
         }
         if (nearest == null)

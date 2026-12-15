@@ -28,12 +28,18 @@ public class PotionSpawner : MonoBehaviour
         if (timer < spawnInterval)
             return; //not yet
         timer = 0f; //reset for next one
-        float angle = Random.Range(0f, 360f); //random direction around player
-        float distance = Random.Range(minDistance, maxDistance); //random distance. near or far
-        Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * distance; //same as crates
-        Vector3 spawnPosition = player.position + offset; //point around player
-        spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //stays on the floor on X
-        spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); //same with Z
+        Vector3 spawnPosition = player.position;
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            float angle = Random.Range(0f, 360f); //random direction around you
+            float distance = Random.Range(minDistance, maxDistance); //random distance, near or far
+            Vector3 offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad)) * distance; //same trick like enemies
+            spawnPosition = player.position + offset; //the point around you
+            spawnPosition.x = Mathf.Clamp(spawnPosition.x, -arenaHalfSize, arenaHalfSize); //stays on floor on x axis
+            spawnPosition.z = Mathf.Clamp(spawnPosition.z, -arenaHalfSize, arenaHalfSize); //same with z axis
+            if (!SpawnCheck.IsBlocked(spawnPosition, 1.5f)) //clear spot?
+                break; //use it
+        }
         spawnPosition.y = 0.5f; //half of potions height, so it sits on floor
         currentPotion = Instantiate(potionPrefab, spawnPosition, Quaternion.identity); //create it and remember it
     }
