@@ -28,7 +28,7 @@ public class CrateArrow : MonoBehaviour
         if (behind)
             screenPos = new Vector3(Screen.width - screenPos.x, Screen.height - screenPos.y, 0f); //flip it back to the correct side
         rect.localScale = Vector3.one * (1f + Mathf.Sin(Time.time * 8f) * 0.15f); //small animation, pulsing animation
-        bool onScreen = screenPos.x > edgePadding && screenPos.x < Screen.width - edgePadding && screenPos.y > edgePadding && screenPos.y < Screen.height - edgePadding && behind; //is the crate visible?
+        bool onScreen = screenPos.x > edgePadding && screenPos.x < Screen.width - edgePadding && screenPos.y > edgePadding && screenPos.y < Screen.height - edgePadding && !behind; //is the crate visible?
         if (onScreen)
         {
             rect.position = screenPos + Vector3.up * 80f; //hower just above the crate
