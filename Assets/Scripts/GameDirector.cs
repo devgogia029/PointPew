@@ -112,7 +112,7 @@ public class GameDirector : MonoBehaviour
             return; //cant be cleared while still spawning
         }
         foreach (GameObject enemy in waveEnemies) //look at every wave enemy
-            if (enemy != null)
+            if (enemy.activeSelf) //switched on means alive
                 return; //one is still alive, so not cleared. Destroyed objects count as null
         spawner.unlockedTypes = wave.unlockAfter; //all dead. so unlock next enemy type
         waveText.text = "Wave " + (waveIndex + 1) + " cleared!"; //celebrating in title spot

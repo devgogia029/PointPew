@@ -47,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
         }
         GameObject prefab = enemyPrefabs[PickType(typesAllowed)]; //random type from the first typesAllowed in the list
         spawnPosition.y = prefab.transform.position.y; //capsule height, so its feet touch the floor
-        return Instantiate(prefab, spawnPosition, Quaternion.identity); //you dont need the gameobject anymore
+        return Pool.instance.Get(prefab, spawnPosition, Quaternion.identity); //reuse a dead enemy of this type if one is waiting
     }
 
     int PickType(int typesAllowed) //picks an enemy index using the weights

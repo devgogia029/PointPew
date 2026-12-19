@@ -9,11 +9,17 @@ public class EnemyHealth : MonoBehaviour
     Color baseColor; //normal Color
     float flashTimer; //seconds of white flash
 
-    void Start()
+    void Awake() //run once, when enemy is first created
     {
-        health = data.maxHealth; //starting health is full health
         rend = GetComponent<Renderer>(); //capsules renderer
-        baseColor = rend.material.color; //remember the color
+        baseColor = rend.material.color; //remember real color once, before any flash
+    }
+
+    private void OnEnable() //runs everytime the enemy is switched on, new or reused
+    {
+        health = data.maxHealth; //full health again
+        flashTimer = 0f; //no leftover flash
+        rend.material.color = baseColor; //in case dies mid flash
     }
 
     public void TakeDamage(float amount) //public so the knife can call it from another script
@@ -29,7 +35,7 @@ public class EnemyHealth : MonoBehaviour
             Effects.instance.DeathPuff(transform.position, baseColor); //burst in enemy's color
             if (data.maxHealth >= 100f)
                 Effects.instance.Shake(0.25f, 0.15f); //only big ones shake screen like beast
-            Destroy(gameObject); //same as before
+            Pool.instance.Release(gameObject); //back to pool instead of destroying
         }
     }
 

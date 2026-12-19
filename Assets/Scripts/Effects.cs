@@ -22,9 +22,12 @@ public class Effects : MonoBehaviour
 
     public void DeathPuff(Vector3 position, Color color)
     {
-        GameObject puff = Instantiate(deathPuffPrefab, position, Quaternion.identity); //spawn burst
-        ParticleSystem.MainModule main = puff.GetComponent<ParticleSystem>().main; //main settings
-        main.startColor = color; //same as enemy
+        GameObject puff = Pool.instance.Get(deathPuffPrefab, position, Quaternion.identity); //reuse puff
+        ParticleSystem ps = puff.GetComponent<ParticleSystem>(); //particle system
+        ps.Clear(); //wipe any particles left from its last use
+        ParticleSystem.MainModule main = ps.main; //main settings
+        main.startColor = color; //same color as enemy
+        ps.Play(); //burst again
     }
 
     public void Shake(float strength, float duration)

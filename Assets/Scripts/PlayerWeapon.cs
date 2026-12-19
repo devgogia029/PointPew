@@ -52,7 +52,7 @@ public class PlayerWeapon : MonoBehaviour
             if (weapon.pellets > 1)
                 offset = Mathf.Lerp(-weapon.spreadAngle / 2f, weapon.spreadAngle / 2f, p / (weapon.pellets - 1f)); //spreads pellets evenly accross the fan. With 5 pellets at 30 degrees, thats -15, -7.5, 0, 7.5, 15
             Quaternion pelletRotation = throwRotation * Quaternion.Euler(0f, offset, 0f); //turns the throw direction by that offset. Multiplying rotations adds them together
-            GameObject projectile = Instantiate(weapon.projectilePrefab, transform.position, pelletRotation); //creates the pellet
+            GameObject projectile = Pool.instance.Get(weapon.projectilePrefab, transform.position, pelletRotation); //reuse a knife/axe/bullet instead of making new one
             KnifeProjectile knife = projectile.GetComponent<KnifeProjectile>(); //garbs the script
             knife.damage = weapon.damage; //damage
             knife.speed = weapon.projectileSpeed; //speed
